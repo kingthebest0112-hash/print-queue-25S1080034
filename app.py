@@ -52,7 +52,28 @@ def xem_hang_doi():
 
 
 def in_tiep():
-    pass
+    """In lệnh đầu tiên và trả về tiền in."""
+    global giay_con
+    # Kiểm tra hàng đợi có lệnh in hay không
+    if not hang_doi:
+        return -1
+
+    # Lấy lệnh in đầu tiên trong hàng đợi
+    lenh = hang_doi[0]
+
+    # Kiểm tra số giấy còn lại có đủ để in không
+    if giay_con < lenh["so_trang"]:
+        return -1
+
+    # Thực hiện in và xóa lệnh đầu tiên khỏi hàng đợi
+    hang_doi.pop(0)
+
+    # Trừ số giấy đã sử dụng
+    giay_con -= lenh["so_trang"]
+
+    # Tính và trả về tiền in
+    tien_in = lenh["so_trang"] * GIA_TRANG
+    return tien_in
 
 if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
