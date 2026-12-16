@@ -33,6 +33,7 @@ def gui_lenh_in(ma_sv, so_trang):
 
 
 def xem_hang_doi():
+    """Hiển thị hàng đợi và trả về tổng số trang đang chờ in."""
     # Khởi tạo tổng số trang đang chờ in
     tong_so_trang = 0
 
