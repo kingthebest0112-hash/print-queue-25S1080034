@@ -33,7 +33,21 @@ def gui_lenh_in(ma_sv, so_trang):
 
 
 def xem_hang_doi():
-    pass
+    # Khởi tạo tổng số trang đang chờ in
+    tong_so_trang = 0
+
+    # Duyệt qua hàng đợi theo đúng thứ tự gửi
+    for stt, lenh in enumerate(hang_doi, start=1):
+        print(
+            f"{stt}. Mã SV: {lenh['ma_sv']} - "
+            f"Số trang: {lenh['so_trang']}"
+        )
+
+        # Cộng số trang của từng lệnh
+        tong_so_trang += lenh["so_trang"]
+
+    # Trả về tổng số trang đang chờ
+    return tong_so_trang
 
 
 def in_tiep():
