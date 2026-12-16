@@ -52,6 +52,7 @@ def xem_hang_doi():
 
 
 def in_tiep():
+    """In lệnh đầu tiên và trả về tiền in."""
     global giay_con
     # Kiểm tra hàng đợi có lệnh in hay không
     if not hang_doi:
