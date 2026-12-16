@@ -13,6 +13,7 @@ giay_con = 30
 hang_doi = []
 
 def gui_lenh_in(ma_sv, so_trang):
+    """Thêm lệnh in hợp lệ vào cuối hàng đợi."""
     # Kiểm tra số trang hợp lệ
     if so_trang < 1 or so_trang > TRANG_TOI_DA:
         return False
